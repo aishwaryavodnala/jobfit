@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ record.job_title }} · JobFit{% endblock %}
+{% block content %}
+<h1>{{ record.job_title }}</h1>
+
+<section class="score {% if r.score >= 70 %}good{% elif r.score >= 45 %}ok{% else %}low{% endif %}">
+  <div class="big">{{ r.score }}<span>/100</span></div>
+  <ul class="breakdown">
+    <li>Required skills covered: <b>{{ (r.required_coverage * 100)|round|int }}%</b> <small>(60% of score)</small></li>
+    <li>Preferred skills covered: <b>{{ (r.preferred_coverage * 100)|round|int }}%</b> <small>(15%)</small></li>
+    <li>Text similarity: <b>{{ r.similarity }}</b> <small>(25%)</small></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Skills you match</h2>
+  {% if r.matched %}
+  <table>
+    <tr><th>Skill</th><th>Where your resume shows it</th></tr>
+    {% for skill, line in r.matched.items() %}
+    <tr><td>{{ skill }}</td><td class="evidence">{{ line }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No skills from the job were found in your resume.</p>{% endif %}
+</section>
+
+<section class="cols">
+  <div>
+    <h2>Missing required skills</h2>
+    {% for s in r.missing_required %}<span class="chip miss">{{ s }}</span>{% else %}<p class="muted">None. Nice.</p>{% endfor %}
+  </div>
+  <div>
+    <h2>Missing nice-to-haves</h2>
+    {% for s in r.missing_preferred %}<span class="chip">{{ s }}</span>{% else %}<p class="muted">None.</p>{% endfor %}
+  </div>
+</section>
+
+{% if r.suggestions %}
+<section>
+  <h2>How to improve</h2>
+  <ol>{% for s in r.suggestions %}<li>{{ s }}</li>{% endfor %}</ol>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your matches</h1>
+{% if matches %}
+<table>
+  <tr><th>Job</th><th>Score</th><th>Checked</th></tr>
+  {% for m in matches %}
+  <tr>
+    <td><a href="{{ url_for('result_page', match_id=m.id) }}">{{ m.job_title }}</a></td>
+    <td>{{ m.score }}</td>
+    <td>{{ m.created_at[:10] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">No matches yet. <a href="{{ url_for('index') }}">Check your first job.</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1d1d1f; background: #f6f6f4; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: #fff; border-bottom: 1px solid #e5e5e0; }
+.brand { font-weight: 700; font-size: 20px; color: #1d1d1f; text-decoration: none; }
+nav a { margin-left: 18px; color: #3a3a3c; text-decoration: none; }
+main { max-width: 980px; margin: 0 auto; padding: 28px; }
+h1 { font-size: 26px; margin: 0 0 6px; }
+h2 { font-size: 18px; margin: 24px 0 10px; }
+.muted { color: #6e6e73; }
+.error { background: #fbebeb; color: #9b1c1c; padding: 10px 14px; border-radius: 8px; }
+label { display: block; margin: 12px 0; font-weight: 600; }
+input, textarea { width: 100%; margin-top: 6px; padding: 10px; font: inherit; font-weight: 400; border: 1px solid #d2d2cc; border-radius: 8px; background: #fff; }
+fieldset { border: 1px solid #e5e5e0; border-radius: 10px; padding: 8px 16px; background: #fff; }
+legend { font-weight: 700; padding: 0 6px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+button { margin-top: 18px; padding: 12px 22px; font: inherit; font-weight: 600; color: #fff; background: #2f5d50; border: 0; border-radius: 8px; cursor: pointer; }
+button:hover { background: #244a40; }
+.score { display: flex; gap: 32px; align-items: center; padding: 20px 24px; border-radius: 12px; background: #fff; border-left: 6px solid; margin-top: 16px; }
+.score.good { border-color: #2f8f5b; } .score.ok { border-color: #d49a1f; } .score.low { border-color: #c0392b; }
+.big { font-size: 56px; font-weight: 700; line-height: 1; }
+.big span { font-size: 20px; color: #6e6e73; }
+.breakdown { list-style: none; padding: 0; margin: 0; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #efefea; vertical-align: top; }
+th { background: #f0efec; font-size: 14px; }
+.evidence { color: #3a3a3c; font-size: 14px; }
+.chip { display: inline-block; margin: 0 6px 6px 0; padding: 4px 10px; border-radius: 999px; background: #e7f1fb; font-size: 14px; }
+.chip.miss { background: #fbebeb; }
+@media (max-width: 720px) { .cols { grid-template-columns: 1fr; } .score { flex-direction: column; align-items: flex-start; } }

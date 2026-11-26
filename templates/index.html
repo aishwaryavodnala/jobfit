@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>How well does your resume fit this job?</h1>
+<p class="muted">Upload your resume and paste a job description. JobFit shows your score, the skills you match (with the line that proves it), what is missing, and how to improve.</p>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<form method="post" action="{{ url_for('match_page') }}" enctype="multipart/form-data">
+  <label>Job title
+    <input name="job_title" placeholder="e.g. Software Engineering Intern, Elip">
+  </label>
+
+  <div class="cols">
+    <fieldset>
+      <legend>Your resume</legend>
+      <label>Upload PDF or TXT <input type="file" name="resume_file" accept=".pdf,.txt"></label>
+      <label>or paste it
+        <textarea name="resume_text" rows="14"></textarea>
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Job description</legend>
+      <label>Paste it
+        <textarea name="job_text" rows="18" required></textarea>
+      </label>
+    </fieldset>
+  </div>
+
+  <button type="submit">Check my fit</button>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+Software Engineering Intern
+
+We are building an AI-native recruiting product. You will ship features end to end.
+
+Requirements:
+- Strong programming skills in Python or JavaScript
+- Experience building REST APIs with Flask, FastAPI or Node.js
+- Comfortable with SQL databases such as PostgreSQL
+- Good grasp of data structures and algorithms
+- Familiar with Git
+
+Nice to have:
+- Experience with LLMs, prompt engineering or RAG
+- React or Next.js
+- Docker and AWS

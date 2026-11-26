@@ -1,0 +1,14 @@
+Jane Doe
+Computer Science student
+
+Experience
+- Built a Flask web app with SQLAlchemy and SQLite for 40 users
+- Designed REST APIs that return JSON for a dashboard
+- Implemented login with hashed passwords
+
+Projects
+- Trained a TensorFlow model on time-series data, reaching F1 of 0.71
+
+Skills
+Python, JavaScript, SQL, HTML, CSS, Git, pandas, NumPy
+Coursework: Data Structures and Algorithms, DBMS
